@@ -1,0 +1,16 @@
+{
+  "name": "couriercho",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "socks-proxy-agent": "10.1.0"
+  }
+}
