@@ -15,6 +15,7 @@ const files = new Map(['site.css', 'site.js', 'route-grid.svg', 'brand.webp', 'b
   type: types[name.split('.').at(-1)], bytes: readFileSync(new URL(`./public/${name}`, import.meta.url))
 }]));
 const pages = new Set([...nav.map(([url]) => url), ...services.map(({ id }) => servicePath(id)), '/privacy', '/consent']);
+const redirects = new Map([['/services/parcels', '/services']]);
 const limitBytes = 8192;
 const jsonError = message => ({ ok: false, message });
 
@@ -106,6 +107,8 @@ export function createApp({ config = readConfig(), sendLead = createTelegramSend
     const file = files.get(url.pathname);
     if (file) return send(res, req, 200, file.type, file.bytes, { 'Cache-Control': 'public, max-age=3600' });
     const path = url.pathname.replace(/\/+$/, '') || '/';
+    const redirect = redirects.get(path);
+    if (redirect) return send(res, req, 301, 'text/plain; charset=utf-8', `Перенаправление: ${redirect}`, { Location: redirect });
     return send(res, req, pages.has(path) ? 200 : 404, 'text/html; charset=utf-8', render(path, config, url.searchParams.get('service')));
   });
   server.once('close', () => clearInterval(cleanup));

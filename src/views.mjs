@@ -5,14 +5,14 @@ import { icon } from './icons.mjs';
 
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const titleBrand = 'Курьерские решения';
-const description = 'Доставка документов, посылок и небольших грузов в Санкт-Петербурге. Экспресс и регулярные маршруты для бизнеса.';
+const description = 'Доставка документов по всей России. Экспресс и регулярные маршруты для бизнеса.';
 const brand = (dark = false) => `<a class="brand" href="/" aria-label="Курьерские решения — главная"><img src="/brand${dark ? '-light' : ''}.webp" width="560" height="150" alt=""></a>`;
 const link = (href, text, className = 'text-link', glyph = 'arrow') => `<a class="${className}" href="${escapeHtml(href)}">${text}${glyph ? icon(glyph) : ''}</a>`;
 const order = (href = '/#request', text = 'Оставить заявку') => link(href, text, 'button button-primary');
 const label = text => `<span class="eyebrow">${text}</span>`;
 const navLinks = (path, items = nav) => items.map(([href, name]) => `<a href="${href}"${href === path ? ' aria-current="page"' : href === '/services' && path.startsWith('/services/') ? ' aria-current="location"' : ''}>${name}</a>`).join('');
 const address = escapeHtml(company.address);
-const aboutPhoto = (intro = false) => `<img class="about-photo" src="/about-photo.webp" srcset="/about-photo-card.webp 680w, /about-photo.webp 1200w" sizes="(max-width: 760px) 92vw, 45vw" width="1200" height="839" ${intro ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'} alt="Два курьера в фирменной форме проверяют посылку у фургона">`;
+const aboutPhoto = (intro = false) => `<img class="about-photo" src="/about-photo.webp?v=2" srcset="/about-photo-card.webp?v=2 680w, /about-photo.webp?v=2 1200w" sizes="(max-width: 760px) 92vw, 45vw" width="1200" height="839" ${intro ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'} alt="Два курьера в фирменной форме проверяют документы у фургона">`;
 const number = n => String(n).padStart(2, '0');
 const bread = (title, catalog = false) => `<nav class="breadcrumb" aria-label="Путь к странице"><a href="/">Главная</a><span aria-hidden="true">/</span>${catalog ? '<a href="/services">Услуги</a><span aria-hidden="true">/</span>' : ''}<span aria-current="page">${title}</span></nav>`;
 const serviceLinks = () => services.map(s => `<a href="${servicePath(s.id)}">${s.title}</a>`).join('');
@@ -37,7 +37,7 @@ function header(path, { phone }) {
 
 function footer(path, contacts) {
   return `<footer class="site-footer"><div class="wrap"><div class="footer-main">
-    <div class="footer-brand">${brand(true)}<p>Курьерская служба для частных клиентов и бизнеса в Санкт-Петербурге.</p></div>
+    <div class="footer-brand">${brand(true)}<p>Курьерская служба для частных клиентов и бизнеса по всей России.</p></div>
     <nav class="footer-nav" aria-label="Услуги в подвале"><h2>Услуги</h2>${serviceLinks()}</nav>
     <nav class="footer-nav" aria-label="Разделы компании в подвале"><h2>Компания</h2>${navLinks(path, nav.slice(1).filter(([url]) => url !== '/services'))}</nav>
     <div class="footer-address"><h2>Контакты</h2>${contactLinks(contacts)}<span>${address}</span>${link('/contacts', 'Адрес и реквизиты')}</div>
@@ -46,10 +46,10 @@ function footer(path, contacts) {
 }
 
 function hero() {
-  return `<section class="lead-hero"><picture class="lead-hero-media"><source media="(max-width: 760px)" srcset="/hero-mobile.webp" width="900" height="608"><img src="/hero-1440.webp" srcset="/hero-1440.webp 1440w, /hero-1920.webp 1920w" sizes="100vw" width="1920" height="640" fetchpriority="high" alt="Курьер в фирменной форме вручает посылку получателю"></picture><div class="wrap lead-hero-inner">
-    <div class="location-tag">${icon('pin')} Курьерская служба · Санкт-Петербург</div>
+  return `<section class="lead-hero"><picture class="lead-hero-media"><source media="(max-width: 760px)" srcset="/hero-mobile.webp?v=2" width="900" height="608"><img src="/hero-1440.webp?v=2" srcset="/hero-1440.webp?v=2 1440w, /hero-1920.webp?v=2 1920w" sizes="100vw" width="1920" height="640" fetchpriority="high" alt="Курьер в фирменной форме вручает документы получателю"></picture><div class="wrap lead-hero-inner">
+    <div class="location-tag">${icon('pin')} Курьерская служба · по всей России</div>
     <h1>Курьерская доставка <br>документов и <em>отправлений</em></h1>
-    <p>Передаём документы, доставляем посылки и небольшие грузы, выполняем срочные поручения и регулярные маршруты для бизнеса.</p>
+    <p>Передаём документы, выполняем срочные поручения и регулярные маршруты для бизнеса.</p>
     <div class="hero-actions">${order('#request', 'Рассчитать доставку')}${link('#services', 'Смотреть услуги', 'button button-ghost', 'down')}</div>
   </div><div class="hero-caption" aria-hidden="true">${icon('check-circle')} Передача из рук в руки</div></section><div class="hero-proof"><div class="wrap hero-proof-grid">
     <div>${icon('route')}<span><strong>Маршрут и цена заранее</strong><small>Согласуем условия до выезда</small></span></div>
@@ -91,7 +91,7 @@ function requestSection(config, selected, context) {
       <div class="form-heading"><span>Контактные данные</span><small><span aria-hidden="true">*</span> Обязательные поля</small></div>
       <div class="fields"><label>Имя <span aria-hidden="true">*</span><input name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Ваше имя"></label>
       <label>Телефон <span aria-hidden="true">*</span><input name="phone" type="tel" inputmode="tel" required minlength="10" maxlength="25" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
-      <label>Город <span aria-hidden="true">*</span><input name="city" required minlength="2" maxlength="80" autocomplete="address-level2" placeholder="Санкт-Петербург"></label>
+      <label>Город <span aria-hidden="true">*</span><input name="city" required minlength="2" maxlength="80" autocomplete="address-level2" placeholder="Укажите город"></label>
       <label>Услуга<select name="service"><option value="">Выберите услугу</option>${services.map(s => `<option value="${s.id}"${selected === s.id ? ' selected' : ''}>${s.title}</option>`).join('')}</select></label>
       <label class="field-wide">Комментарий<textarea name="comment" rows="3" maxlength="800" placeholder="${escapeHtml(context?.commentHint || 'Адреса, желаемый срок и особенности отправления')}"></textarea></label></div>
       <div hidden><label>Не заполняйте это поле<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -125,9 +125,9 @@ const quickNav = (title, links) => `<nav class="quick-nav" aria-label="${title}"
 
 function catalogPage(config, selected) {
   return `<section class="catalog-intro"><div class="wrap catalog-intro-grid"><div>
-    ${bread('Услуги')}${label('САНКТ-ПЕТЕРБУРГ')}<h1>Услуги доставки</h1><p>От одной папки с документами до регулярных маршрутов между офисами. Выберите подходящий формат, чтобы узнать условия и оставить заявку.</p>
+    ${bread('Услуги')}${label('ПО ВСЕЙ РОССИИ')}<h1>Услуги доставки</h1><p>От одной папки с документами до регулярных маршрутов между офисами. Выберите подходящий формат, чтобы узнать условия и оставить заявку.</p>
     </div><nav class="catalog-index-nav" aria-label="Направления доставки">${services.map((s, i) => `<a href="#${s.id}"><span aria-hidden="true">${number(i + 1)}</span><strong>${s.title}</strong>${icon('down')}</a>`).join('')}</nav></div></section>
-    <section class="section catalog-section" id="services"><div class="wrap">${sectionHead('ЧЕТЫРЕ НАПРАВЛЕНИЯ', 'Выберите формат доставки')}${serviceCards()}</div></section>
+    <section class="section catalog-section" id="services"><div class="wrap">${sectionHead('ТРИ НАПРАВЛЕНИЯ', 'Выберите формат доставки')}${serviceCards()}</div></section>
     <section class="section process-section"><div class="wrap">${sectionHead('КАК МЫ РАБОТАЕМ', 'От заявки до вручения', 'Уточняем маршрут, время и условия передачи до выезда.', link('/process', 'Подробнее о процессе'))}${stepGrid()}</div></section>
     ${faqSection()}${requestSection(config, selected, { cta: 'Не нашли подходящую услугу?', prompt: 'Опишите, что, откуда и куда нужно доставить. Уточним детали и предложим подходящий формат.' })}`;
 }
@@ -137,7 +137,7 @@ function servicePage(s, config, selected) {
   const index = number(services.indexOf(s) + 1);
   return `<section class="detail-hero"><div class="wrap">
     ${bread(s.title, true)}
-    <div class="detail-hero-grid"><div>${label(s.tag.toUpperCase() + ' · САНКТ-ПЕТЕРБУРГ')}<h1>${s.title}</h1><p>${s.lead}</p>${bullets(s.highlights)}${order('#request', 'Рассчитать доставку')}</div>
+    <div class="detail-hero-grid"><div>${label(s.tag.toUpperCase() + ' · ПО ВСЕЙ РОССИИ')}<h1>${s.title}</h1><p>${s.lead}</p>${bullets(s.highlights)}${order('#request', 'Рассчитать доставку')}</div>
       <figure class="detail-figure" data-service="${s.id}"><img src="/${s.id}-photo.webp" srcset="/${s.id}-photo-card.webp 680w, /${s.id}-photo.webp 1200w" sizes="(max-width: 760px) 92vw, 45vw" width="1200" height="${s.photoHeight}" fetchpriority="high" alt="${s.alt}"><figcaption><span>${icon(s.icon)} ${s.tag}</span><span aria-hidden="true">${index} / ${number(services.length)}</span></figcaption></figure>
     </div></div></section>
     ${quickNav('На этой странице', [['overview', 'Об услуге'], ['scenarios', 'Когда подходит'], ['delivery-steps', 'Этапы'], ['terms', 'Стоимость'], ['questions', 'Вопросы']])}
@@ -152,8 +152,8 @@ function servicePage(s, config, selected) {
 
 function home(config, selected) {
   return `${hero()}
-    <section id="services" class="section catalog-section"><div class="wrap">${sectionHead('ЧТО ДОСТАВЛЯЕМ', 'Услуги доставки', 'Четыре формата: от передачи одного документа до регулярных маршрутов.', link('/services', 'Перейти в каталог'))}${serviceCards()}</div></section>
-    <section class="section about-strip"><div class="wrap about-grid">${aboutPhoto()}<div>${label('О КОМПАНИИ')}<h2>Курьерская служба,<br>с которой всё понятно</h2><p>«Курьерские решения» — служба доставки из Санкт-Петербурга. Работаем с документами и посылками: от одного отправления до регулярных маршрутов.</p><p>До выезда курьера уточняем, где забрать отправление, кому его передать и как сообщить о вручении.</p>${link('/about', 'Подробнее о компании')}</div></div></section>
+    <section id="services" class="section catalog-section"><div class="wrap">${sectionHead('ЧТО ДОСТАВЛЯЕМ', 'Услуги доставки', 'Три формата: от передачи одного документа до регулярных маршрутов.', link('/services', 'Перейти в каталог'))}${serviceCards()}</div></section>
+    <section class="section about-strip"><div class="wrap about-grid">${aboutPhoto()}<div>${label('О КОМПАНИИ')}<h2>Курьерская служба,<br>с которой всё понятно</h2><p>«Курьерские решения» — служба доставки по всей России. Работаем с документами: от одного отправления до регулярных маршрутов.</p><p>До выезда курьера уточняем, где забрать отправление, кому его передать и как сообщить о вручении.</p>${link('/about', 'Подробнее о компании')}</div></div></section>
     <section class="section"><div class="wrap">${sectionHead('ПОЧЕМУ МЫ', 'Что важно в доставке', '', link('/advantages', 'Все преимущества'))}${benefitGrid()}</div></section>
     <section class="section process-section"><div class="wrap">${sectionHead('КАК МЫ РАБОТАЕМ', 'От заявки до вручения', 'Четыре понятных шага.', link('/process', 'Подробнее о процессе'))}${stepGrid()}</div></section>
     <section class="section audience-section"><div class="wrap">${sectionHead('ДЛЯ КОГО', 'Частным клиентам и компаниям')}${editorialCards(audiences)}</div></section>
@@ -162,13 +162,13 @@ function home(config, selected) {
 }
 
 const audiences = [
-  ['Частные клиенты', 'Передать документы, личную посылку или несколько коробок без поездки через город.'],
+  ['Частные клиенты', 'Передать документы или небольшую коробку без поездки через город.'],
   ['Офисы и юридические отделы', 'Обмениваться оригиналами, собирать подписи, возвращать экземпляры и передавать комплекты в канцелярию.'],
   ['Магазины и сервисные компании', 'Развозить заказы, образцы и отправления по разовому или повторяющемуся маршруту.']
 ];
 
 function aboutPage() {
-  return pageIntro('О компании', 'КУРЬЕРСКИЕ РЕШЕНИЯ', 'Курьерская служба из Санкт-Петербурга для разовых отправлений и регулярных маршрутов.', aboutPhoto(true), 'about-intro') +
+  return pageIntro('О компании', 'КУРЬЕРСКИЕ РЕШЕНИЯ', 'Курьерская служба по всей России для разовых отправлений и регулярных маршрутов.', aboutPhoto(true), 'about-intro') +
     `<section class="section"><div class="wrap detail-content"><div>${label('НАШ ПОДХОД')}<h2>Порядок передачи согласуем до выезда</h2><p>Мы начинаем с задачи заказчика: кому передать отправление, в какое время и как подтвердить результат. Для документов на подпись, срочного поручения и нескольких коробок нужны разные условия, поэтому сначала уточняем детали.</p><p>Если на маршруте появляется изменение, действуем по согласованному порядку связи. Дополнительные поручения — ожидание, возврат или повторное посещение — обсуждаем отдельно.</p>${link('/services', 'Посмотреть услуги')}</div><div class="detail-note"><span class="tile-icon">${icon('route')}</span><h3>Что согласуем</h3>${bullets(['Маршрут и временные окна', 'Получателя и порядок передачи', 'Стоимость и подтверждение вручения'])}</div></div></section>
     <section class="section about-deep"><div class="wrap">${sectionHead('ДЛЯ КОГО', 'С кем работаем')}${editorialCards(audiences)}</div></section>
     <section class="section process-section"><div class="wrap detail-content company-facts"><div>${label('ОФИЦИАЛЬНО')}<h2>Реквизиты компании</h2><p>${address}</p>${link('/contacts', 'Контакты и карта')}</div>${legalFacts()}</div></section>` + cta();
@@ -205,7 +205,7 @@ function contactsPage(config) {
     `<section class="wrap section contacts-directory" aria-labelledby="contacts-directory-title"><h2 class="sr-only" id="contacts-directory-title">Адрес и контакты</h2>${contactBlock(config)}</section>
     <section class="section detail-cases"><div class="wrap">${sectionHead('ПЕРЕД ОБРАЩЕНИЕМ', 'Что поможет рассчитать доставку')}${editorialCards([
       ['Опишите маршрут', 'Укажите город и адреса забора и вручения. Если точек несколько, назовите их количество.'],
-      ['Назовите отправление', 'Например, договор на подпись, упакованная посылка или несколько коробок. Для расчёта не нужны конфиденциальные сведения.'],
+      ['Назовите отправление', 'Например, договор на подпись или небольшая коробка. Для расчёта не нужны конфиденциальные сведения.'],
       ['Уточните срок', 'Добавьте желаемую дату и временные окна. Для срочной заявки укажите, к какому времени нужно доставить.']
     ])}</div></section>` + requestSection(config, undefined, { cta: 'Есть вопрос по доставке?', prompt: 'Оставьте контакт и опишите задачу. Уточним детали и предложим подходящую услугу.' });
 }
@@ -250,7 +250,7 @@ export function render(path, config, selected) {
     pageDescription = service.lead;
   } else
   switch (path) {
-    case '/': title = 'Курьерская доставка в Санкт-Петербурге'; main = home(config, selected); break;
+    case '/': title = 'Курьерская доставка по всей России'; main = home(config, selected); break;
     case '/about': title = 'О компании'; main = aboutPage(); break;
     case '/services': title = 'Услуги доставки'; main = catalogPage(config, selected); break;
     case '/advantages': title = 'Преимущества'; main = advantagesPage(); break;
@@ -260,7 +260,7 @@ export function render(path, config, selected) {
     case '/consent': title = 'Согласие на обработку персональных данных'; main = pageIntro(title, 'ДОКУМЕНТЫ КОМПАНИИ', 'Условия согласия при отправке заявки.', '', 'legal-intro') + consent(config); break;
     default: title = 'Страница не найдена'; main = `<section class="not-found"><div class="wrap"><span class="error-code" aria-hidden="true">404</span><div>${label('ОШИБКА 404')}<h1>${title}</h1><p>Возможно, адрес изменился. Вернитесь на главную или выберите нужную услугу в каталоге.</p><div class="hero-actions">${link('/', 'На главную', 'button button-primary')}${link('/services', 'Каталог услуг', 'button button-ghost')}</div></div></div></section>`;
   }
-  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174D3A"><meta name="description" content="${escapeHtml(pageDescription)}"><title>${title} — ${titleBrand}</title><link rel="icon" type="image/png" href="/brand-icon.png"><link rel="stylesheet" href="/site.css?v=5"><script type="module" src="/site.js?v=5"></script></head><body>
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174D3A"><meta name="description" content="${escapeHtml(pageDescription)}"><title>${title} — ${titleBrand}</title><link rel="icon" type="image/png" href="/brand-icon.png"><link rel="stylesheet" href="/site.css?v=6"><script type="module" src="/site.js?v=6"></script></head><body>
   <a href="#main" class="skip-link">К содержанию</a>${header(path, config)}<main id="main" tabindex="-1">${main}</main>${footer(path, config)}
   <div id="toast" class="toast" hidden><span class="toast-icon">${icon('check')}</span><div role="status" aria-live="polite" aria-atomic="true"><strong></strong><p></p></div><button type="button" aria-label="Закрыть уведомление">${icon('close')}</button></div>
   </body></html>`;

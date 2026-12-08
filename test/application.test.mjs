@@ -50,13 +50,13 @@ test('страницы, обязательные разделы, файлы и �
   assert.equal((await fetch(base + '/unknown')).status, 404);
 });
 
-test('главная и каталог ведут на четыре полноценных страницы с формой выбранной услуги', async t => {
+test('главная и каталог ведут на три полноценных страницы с формой выбранной услуги', async t => {
   const deliveries = [];
   const base = await start(t, { sendLead: async lead => deliveries.push(lead) });
-  assert.deepEqual(services.map(service => service.id), ['documents', 'express', 'parcels', 'business']);
+  assert.deepEqual(services.map(service => service.id), ['documents', 'express', 'business']);
   for (const path of ['/', '/services']) {
     const content = await (await fetch(base + path)).text();
-    assert.equal((content.match(/class="catalog-card"/g) || []).length, 4);
+    assert.equal((content.match(/class="catalog-card"/g) || []).length, 3);
     for (const { id } of services) {
       const href = servicePath(id);
       assert.ok(content.includes(`href="${href}"`));
@@ -80,7 +80,25 @@ test('главная и каталог ведут на четыре полноц
     assert.equal((await post(base, { ...form, service: id })).status, 200);
     assert.equal(deliveries.at(-1).service, title);
   }
+  assert.equal((await fetch(base + '/services/parcels', { redirect: 'manual' })).status, 301);
   assert.equal((await fetch(base + '/services/unknown')).status, 404);
+});
+
+test('география — вся Россия, удалённая услуга недоступна, город без предзаполнения', async t => {
+  const base = await start(t);
+  for (const path of ['/', '/services', '/about', '/contacts', '/process', '/advantages', '/privacy', '/consent', ...services.map(s => servicePath(s.id))]) {
+    const html = await (await fetch(base + path)).text();
+    assert.doesNotMatch(html, /посылк|грузов|services\/parcels|value="parcels"|САНКТ-ПЕТЕРБУРГ|в Санкт-Петербурге|из Санкт-Петербурга/u, path);
+    if (html.includes('name="city"')) {
+      assert.match(html, /name="city"[^>]*placeholder="Укажите город"/);
+      assert.doesNotMatch(html.match(/<input name="city"[^>]*>/)[0], /\svalue=/);
+    }
+    assert.match(html, /по всей России/);
+  }
+  const removed = await fetch(base + '/services/parcels/', { redirect: 'manual' });
+  assert.equal(removed.status, 301);
+  assert.equal(removed.headers.get('location'), '/services');
+  assert.equal((await post(base, { ...form, service: 'parcels' })).status, 422);
 });
 
 test('публичные контакты подставляются, секреты в HTML не попадают, услуга выбрана из ссылки', async t => {
@@ -89,11 +107,11 @@ test('публичные контакты подставляются, секре
     TELEGRAM_BOT_TOKEN: sampleToken, TELEGRAM_CHAT_ID: '-123456789',
     TELEGRAM_PROXY_URL: 'socks5h://sample-user:sample-proxy-secret@proxy.example.test:1080'
   } });
-  const home = await (await fetch(base + '/?service=parcels')).text();
+  const home = await (await fetch(base + '/?service=business')).text();
   assert.match(home, /href="tel:\+70001234567"/);
   assert.match(home, /href="mailto:office@example\.test"/);
   assert.match(home, /href="https:\/\/t\.me\/test_company"/);
-  assert.match(home, /<option value="parcels" selected>/);
+  assert.match(home, /<option value="business" selected>/);
   assert.ok(!home.includes(sampleToken));
   assert.ok(!home.includes('-123456789'));
   assert.ok(!home.includes('sample-proxy-secret'));
