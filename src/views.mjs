@@ -153,7 +153,7 @@ function servicePage(s, config, selected) {
 function home(config, selected) {
   return `${hero()}
     <section id="services" class="section catalog-section"><div class="wrap">${sectionHead('ЧТО ДОСТАВЛЯЕМ', 'Услуги доставки', 'Три формата: от передачи одного документа до регулярных маршрутов.', link('/services', 'Перейти в каталог'))}${serviceCards()}</div></section>
-    <section class="section about-strip"><div class="wrap about-grid">${aboutPhoto()}<div>${label('О КОМПАНИИ')}<h2>Курьерская служба,<br>с которой всё понятно</h2><p>«Курьерские решения» — служба доставки по всей России. Работаем с документами: от одного отправления до регулярных маршрутов.</p><p>До выезда курьера уточняем, где забрать отправление, кому его передать и как сообщить о вручении.</p>${link('/about', 'Подробнее о компании')}</div></div></section>
+    <section class="section about-strip"><div class="wrap about-grid">${aboutPhoto()}<div>${label('О КОМПАНИИ')}<h2>Курьерская служба,<br>с которой всё понятно</h2><p>«Курьерские решения» — служба доставки по всей России. Работаем с документами, срочными передачами и небольшими посылками: от одного отправления до регулярных маршрутов.</p><p>До выезда курьера уточняем, где забрать отправление, кому его передать и как сообщить о вручении.</p>${link('/about', 'Подробнее о компании')}</div></div></section>
     <section class="section"><div class="wrap">${sectionHead('ПОЧЕМУ МЫ', 'Что важно в доставке', '', link('/advantages', 'Все преимущества'))}${benefitGrid()}</div></section>
     <section class="section process-section"><div class="wrap">${sectionHead('КАК МЫ РАБОТАЕМ', 'От заявки до вручения', 'Четыре понятных шага.', link('/process', 'Подробнее о процессе'))}${stepGrid()}</div></section>
     <section class="section audience-section"><div class="wrap">${sectionHead('ДЛЯ КОГО', 'Частным клиентам и компаниям')}${editorialCards(audiences)}</div></section>
@@ -162,7 +162,7 @@ function home(config, selected) {
 }
 
 const audiences = [
-  ['Частные клиенты', 'Передать документы или небольшую коробку без поездки через город.'],
+  ['Частные клиенты', 'Передать документы или небольшие посылки без поездки через город.'],
   ['Офисы и юридические отделы', 'Обмениваться оригиналами, собирать подписи, возвращать экземпляры и передавать комплекты в канцелярию.'],
   ['Магазины и сервисные компании', 'Развозить заказы, образцы и отправления по разовому или повторяющемуся маршруту.']
 ];

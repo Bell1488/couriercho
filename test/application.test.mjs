@@ -88,7 +88,7 @@ test('география — вся Россия, удалённая услуг�
   const base = await start(t);
   for (const path of ['/', '/services', '/about', '/contacts', '/process', '/advantages', '/privacy', '/consent', ...services.map(s => servicePath(s.id))]) {
     const html = await (await fetch(base + path)).text();
-    assert.doesNotMatch(html, /посылк|грузов|services\/parcels|value="parcels"|САНКТ-ПЕТЕРБУРГ|в Санкт-Петербурге|из Санкт-Петербурга/u, path);
+    assert.doesNotMatch(html, /Доставка посылок и грузов|services\/parcels|value="parcels"|САНКТ-ПЕТЕРБУРГ|в Санкт-Петербурге|из Санкт-Петербурга/u, path);
     if (html.includes('name="city"')) {
       assert.match(html, /name="city"[^>]*placeholder="Укажите город"/);
       assert.doesNotMatch(html.match(/<input name="city"[^>]*>/)[0], /\svalue=/);
@@ -99,6 +99,14 @@ test('география — вся Россия, удалённая услуг�
   assert.equal(removed.status, 301);
   assert.equal(removed.headers.get('location'), '/services');
   assert.equal((await post(base, { ...form, service: 'parcels' })).status, 422);
+});
+
+test('главная корректно описывает небольшие посылки без отдельной услуги', async t => {
+  const base = await start(t);
+  const html = await (await fetch(base)).text();
+  assert.match(html, /Передать документы или небольшие посылки без поездки через город\./);
+  assert.match(html, /Работаем с документами, срочными передачами и небольшими посылками/);
+  assert.doesNotMatch(html, /Доставка посылок и грузов/);
 });
 
 test('публичные контакты подставляются, секреты в HTML не попадают, услуга выбрана из ссылки', async t => {
